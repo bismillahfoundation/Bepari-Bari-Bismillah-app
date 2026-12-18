@@ -1,0 +1,50 @@
+BISMILLAH FOUNDATION - FREE PHONE APP (installs from a link, no Play Store / App Store)
+==========================================================================================
+
+WHAT YOU GET
+A small web page that opens your website full screen and can be installed on any phone
+with your logo as the app icon. Free for you and free for every member.
+Your website itself does NOT change. When you update your Apps Script (new version),
+the app shows the new version automatically.
+
+STEP 1 - YOUR WEBSITE LINK (ALREADY DONE)
+Your link is already inside config.js, so you can skip this step. Only edit config.js if your website link ever changes.
+(Always keep using the same link. If you press "New deployment" in Apps Script the link changes -
+ always use Deploy > Manage deployments > pencil > New version.)
+
+STEP 2 - PUBLISH THE FOLDER FREE ON GITHUB PAGES  (about 10 minutes)
+1. Go to https://github.com and create a free account (Sign up).
+2. Click "+" (top right) > New repository.  Name: bismillah-app   Public.  Click "Create repository".
+3. Click "uploading an existing file". Open this folder on your computer, select EVERYTHING
+   (index.html, config.js, sw.js, manifest.webmanifest and the folder "icons") - do NOT upload the zip itself and drag it into the page.
+   Check that the "icons" folder with 5 pictures was uploaded too. Click "Commit changes".
+4. Click Settings > Pages (left menu). Under "Build and deployment" choose:
+   Source = Deploy from a branch,  Branch = main,  folder = / (root)  > Save.
+5. Wait 1-2 minutes and refresh. GitHub shows your app link:
+   https://YOUR-USERNAME.github.io/bismillah-app/
+6. Open that link on your phone. You should see the logo and then your website full screen.
+
+(Alternative, also free: Netlify - https://app.netlify.com/drop - make a free account and drag the folder in.)
+
+STEP 3 - SHARE WITH MEMBERS  (copy this message into WhatsApp)
+--------------------------------------------------------------------------
+বিসমিল্লাহ্ ফাউন্ডেশন অ্যাপ (ফ্রি) 📲
+নিচের লিংকটি Chrome (Android) বা Safari (iPhone) ব্রাউজারে খুলুন:
+https://YOUR-USERNAME.github.io/bismillah-app/
+• Android: ⋮ মেনু > "Install app" / "Add to Home screen"
+• iPhone: Share (□↑) > "Add to Home Screen"
+হোম স্ক্রিনে বিসমিল্লাহ্ ফাউন্ডেশনের আইকন চলে আসবে।
+
+Bismillah Foundation app (free) 📲
+Open the link in Chrome (Android) or Safari (iPhone):
+https://YOUR-USERNAME.github.io/bismillah-app/
+Android: menu > Install app.   iPhone: Share > Add to Home Screen.
+--------------------------------------------------------------------------
+Tip: do not open the link inside WhatsApp's own browser - tap "Open in browser" (Chrome/Safari) first.
+Tip: make a QR code of the link (search "QR code generator", paste the link) and print it for posters / meetings.
+
+GOOD TO KNOW
+- It needs internet, like the website.
+- Photos, donations, login and everything else work exactly as on the website.
+- To change the app icon later, replace the pictures in the "icons" folder and ask members to reinstall.
+- Not in Google Play / App Store (those cost money and Apple may reject website-only apps).

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bismillah Foundation | বিসমিল্লাহ্ ফাউন্ডেশন</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b7a3b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bismillah">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon.png">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Bengali',sans-serif;background:#fff;color:#17261d}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;padding-top:env(safe-area-inset-top)}
+iframe{flex:1;width:100%;border:0;background:#fff}
+#bar{display:none;align-items:center;gap:10px;padding:8px 12px;background:#0b7a3b;color:#fff;font-size:14px}
+#bar span{flex:1;line-height:1.3}
+#bar button{border:0;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
+#bar .go{background:#f2b705;color:#3a2c00}#bar .x{background:transparent;color:#fff;font-size:20px;padding:4px 8px}
+#splash{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:5;transition:opacity .4s}
+#splash img{width:150px;height:150px;object-fit:contain}
+.spin{width:40px;height:40px;border:5px solid #dbe8df;border-top-color:#0b7a3b;border-right-color:#e0202c;border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+#late{display:none;text-align:center;padding:0 24px;font-size:14px}#late a{color:#0b7a3b;font-weight:700}
+#setup{display:none;position:fixed;inset:0;background:#fff;z-index:9;padding:28px 20px;overflow:auto}
+#setup input{width:100%;padding:12px;border:2px solid #dbe8df;border-radius:12px;font-size:15px;margin:10px 0}
+#setup button{background:#0b7a3b;color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:16px;font-weight:700}
+#help{display:none;position:fixed;inset:0;background:#000a;z-index:20;align-items:center;justify-content:center;padding:16px}
+#help .box{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:20px;max-height:90vh;overflow:auto}
+#help h3{margin:0 0 8px;color:#0b7a3b}#help ol{padding-left:20px;line-height:1.6}#help button{margin-top:10px;background:#0b7a3b;color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="bar"><span id="barTxt"></span><button class="go" id="barGo"></button><button class="x" id="barX" aria-label="close">×</button></div>
+  <iframe id="site" title="Bismillah Foundation" allow="clipboard-write"></iframe>
+</div>
+<div id="splash"><img src="icons/icon-512.png" alt=""><div class="spin"></div><div id="late">লোড হতে একটু সময় লাগছে… / Taking a little longer…<br><a id="openBrowser" target="_blank" rel="noopener">ব্রাউজারে খুলুন / Open in browser</a></div></div>
+<div id="setup"><h2>🔗 Website link</h2><p>Paste your Google web-app link (ends with <b>/exec</b>). The site owner can also put it in <b>config.js</b>.<br>ওয়েবসাইটের লিংক (শেষে <b>/exec</b>) এখানে দিন।</p><input id="linkIn" placeholder="https://script.google.com/macros/s/.../exec"><button id="linkGo">OK</button><p id="linkErr" style="color:#b00020"></p></div>
+<div id="help"><div class="box"><h3>📲 অ্যাপ হিসেবে ইনস্টল / Install as app</h3>
+<b>Android (Chrome)</b><ol><li>⋮ মেনু চাপুন / tap the ⋮ menu</li><li>"Install app" বা "Add to Home screen"</li><li>Install / যোগ করুন</li></ol>
+<b>iPhone (Safari)</b><ol><li>নিচের Share বোতাম (□↑) চাপুন / tap Share</li><li>"Add to Home Screen" / "হোম স্ক্রিনে যোগ করুন"</li><li>Add / যোগ করুন</li></ol>
+<small>WhatsApp বা Facebook-এর ভেতরের ব্রাউজারে নয় — Safari/Chrome-এ খুলুন। / Open in Safari or Chrome, not inside WhatsApp/Facebook.</small><br><button id="helpX">OK</button></div></div>
+<script src="config.js"></script>
+<script>
+(function(){
+  var RX=/^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[\w-]+\/exec/;
+  var $=function(i){return document.getElementById(i)};
+  var url=(window.APP_CONFIG&&window.APP_CONFIG.siteUrl)||'';
+  try{var q=new URLSearchParams(location.search).get('u');if(q)url=q;if(!RX.test(url)){var s=localStorage.getItem('bf_site');if(s)url=s}}catch(e){}
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  // ---- load the website full screen
+  function start(){
+    $('setup').style.display='none';$('splash').style.display='flex';
+    $('openBrowser').href=url;
+    var f=$('site'),done=false;
+    f.onload=function(){done=true;$('splash').style.opacity='0';setTimeout(function(){$('splash').style.display='none'},400)};
+    f.src=url;
+    setTimeout(function(){if(!done)$('late').style.display='block'},12000);
+  }
+  if(!RX.test(url)){
+    $('splash').style.display='none';$('setup').style.display='block';
+    $('linkGo').onclick=function(){var v=$('linkIn').value.trim();if(!RX.test(v)){$('linkErr').textContent='Link must start with https://script.google.com/ and end with /exec';return}
+      url=v;try{localStorage.setItem('bf_site',v)}catch(e){}start()};
+  }else start();
+  // ---- install hint (only in the browser, not once installed)
+  var deferred=null,dismissed=false;try{dismissed=localStorage.getItem('bf_bar_x')==='1'}catch(e){}
+  function showBar(txt,btn,fn){if(standalone||dismissed)return;$('barTxt').textContent=txt;$('barGo').textContent=btn;$('barGo').onclick=fn;$('bar').style.display='flex'}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;
+    showBar('📲 অ্যাপ হিসেবে ইনস্টল করুন / Install this app','Install',function(){deferred.prompt();deferred.userChoice.then(function(){$('bar').style.display='none'})})});
+  window.addEventListener('appinstalled',function(){$('bar').style.display='none'});
+  if(ios&&!standalone)showBar('📲 iPhone: Share → "Add to Home Screen"','How?',function(){$('help').style.display='flex'});
+  $('barX').onclick=function(){$('bar').style.display='none';try{localStorage.setItem('bf_bar_x','1')}catch(e){}};
+  $('helpX').onclick=function(){$('help').style.display='none'};
+  if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+})();
+</script>
+</body>
+</html>
